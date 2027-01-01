@@ -1,16 +1,55 @@
-# React + Vite
+# Pool Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React single-page application for managing pool-session bookings, attendance,
+and pool operations for students, staff, and administrators. Firebase provides
+authentication, data storage, and profile-image storage.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Email/password sign-up and login with student, staff, and coach roles
+- Date-based session booking with capacity, opening-day, and role restrictions
+- Live booking and occupancy views for students and staff
+- Pool closure and bilingual notice management for administrators
+- QR-code attendance scanning for booked sessions
+- User profiles with optional profile photos and a downloadable digital ID
+- Admin views for occupancy, closures, attendance, and user management
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 and React Router
+- Vite 7
+- Tailwind CSS 4
+- Firebase Authentication, Cloud Firestore, and Cloud Storage
+- `html5-qrcode`, `react-qr-code`, and `html2canvas`
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Install Node.js 22.12 or later.
+2. Create or select a Firebase project. Enable Email/Password authentication,
+   create a Cloud Firestore database, and configure Cloud Storage.
+3. Configure the Firebase web app settings in `src/firebase.js`. Set up and test
+   restrictive Firestore and Storage security rules before using real accounts
+   or deploying; client-side role checks are not a security boundary.
+4. Install packages and start the Vite development server:
+
+   ```sh
+   npm ci
+   npm run dev
+   ```
+
+5. Open the local URL printed by Vite.
+
+Run the available checks with:
+
+```sh
+npm run lint
+npm run build
+```
+
+## Security and deployment notes
+
+No Firestore or Storage security-rules files are included in this repository,
+so backend authorization cannot be verified from the checked-in source. The
+`Seeder` page is a development utility with an account-promotion action; remove
+or restrict it before production use. Configure Firebase rules to enforce
+authentication, ownership, and administrative permissions server-side.
